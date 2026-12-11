@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Jewellery Brand Naming — Official Founding Voter Portal</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (Luxury Royal Serif) & Plus Jakarta Sans (Clean Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js for Admin Analytics (Styled strictly in Gold, Maroon & Midnight Black) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Optional Cloudflare Turnstile Hook (Uncomment & add sitekey if deploying with Turnstile) -->
+  <!-- <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> -->
+
+  <style>
+    :root {
+      --royal-maroon: #3B0918;
+      --royal-maroon-light: #4D0C20;
+      --midnight-black: #0A0A0C;
+      --champagne-gold: #D4AF37;
+      --champagne-gold-bright: #F5D061;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 20% 15%, #4D0C20 0%, #3B0918 32%, #0A0A0C 85%);
+      background-attachment: fixed;
+      color: #F8F3E6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-royal {
+      font-family: 'Cinzel', serif;
+    }
+
+    /* Gold Metallic Text Gradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F5D061 45%, #C59B27 75%, #F5D061 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Royal Glassmorphism Surfaces */
+    .royal-glass {
+      background: linear-gradient(145deg, rgba(59, 9, 24, 0.58) 0%, rgba(10, 10, 12, 0.84) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(245, 208, 97, 0.15);
+    }
+
+    /* Brand Card with 3D Tilt, Hover Glow & Shimmer */
+    .brand-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(77, 12, 32, 0.45) 0%, rgba(10, 10, 12, 0.88) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 1.15rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-card:hover {
+      border-color: rgba(245, 208, 97, 0.75);
+      box-shadow: 0 14px 35px rgba(77, 12, 32, 0.75), 0 0 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .brand-card.selected {
+      background: linear-gradient(145deg, rgba(77, 12, 32, 0.92) 0%, rgba(22, 6, 11, 0.96) 100%);
+      border: 1.5px solid #F5D061;
+      box-shadow: 0 0 35px rgba(245, 208, 97, 0.45), inset 0 0 25px rgba(212, 175, 55, 0.22);
+      transform: translateY(-4px) scale(1.015);
+    }
+
+    /* Gold Foil Shimmer Sweep across Selected Card */
+    .brand-card.selected::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 75%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        rgba(245, 208, 97, 0) 0%,
+        rgba(245, 208, 97, 0.22) 45%,
+        rgba(255, 244, 194, 0.45) 50%,
+        rgba(245, 208, 97, 0.22) 55%,
+        rgba(245, 208, 97, 0) 100%
+      );
+      transform: rotate(24deg);
+      animation: goldFoilSweep 2.6s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes goldFoilSweep {
+      0% { left: -120%; }
+      55% { left: 165%; }
+      100% { left: 165%; }
+    }
+
+    /* Twinkling Sparkles Directly Over Brand Text */
+    .sparkle-star {
+      position: absolute;
+      pointer-events: none;
+      z-index: 15;
+      animation: twinkleSparkle 1.4s ease-in-out infinite;
+    }
+
+    @keyframes twinkleSparkle {
+      0%, 100% {
+        transform: scale(0.2) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.15) rotate(45deg);
+        opacity: 1;
+        filter: drop-shadow(0 0 6px #F5D061);
+      }
+    }
+
+    /* Luxury Gold Button */
+    .btn-royal-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #F5D061 50%, #B88E1E 100%);
+      color: #0A0A0C;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid #F5D061;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.32);
+      transition: all 0.25s ease;
+    }
+
+    .btn-royal-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(245, 208, 97, 0.5);
+      filter: brightness(1.06);
+    }
+
+    .btn-royal-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Royal Inputs */
+    .royal-input {
+      background: rgba(10, 10, 12, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #F8F3E6;
+      border-radius: 0.75rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .royal-input:focus {
+      outline: none;
+      border-color: #F5D061;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4D0C20;
+      border: 1px solid #D4AF37;
+      border-radius: 9999px;
+    }
+
+    /* Gold Dust Canvas */
+    #gold-dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Anti-Bot Royal Slider Verification */
+    .captcha-track {
+      position: relative;
+      height: 46px;
+      background: rgba(10, 10, 12, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 9999px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .captcha-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, rgba(77, 12, 32, 0.9), rgba(212, 175, 55, 0.35));
+      pointer-events: none;
+    }
+    .captcha-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #D4AF37, #F5D061);
+      color: #0A0A0C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      box-shadow: 0 0 12px rgba(245, 208, 97, 0.6);
+      z-index: 5;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37] selection:text-[#0A0A0C]">
+
+  <!-- Floating Golden Dust Canvas -->
+  <canvas id="gold-dust-canvas"></canvas>
+
+  <!-- Animated Top Step Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1.5 bg-[#0A0A0C] z-50 border-b border-[#D4AF37]/20">
+    <div id="top-progress-bar" class="h-full bg-gradient-to-r from-[#4D0C20] via-[#D4AF37] to-[#F5D061] transition-all duration-500 ease-out" style="width: 33.33%;"></div>
+  </div>
+
+  <!-- Non-Blocking Toast / Notification Banner -->
+  <div id="toast-container" class="fixed top-5 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col justify-between">
+
+    <!-- Header & 5-Day Live Countdown Timer -->
+    <header class="pt-6 pb-4 px-4 sm:px-8 max-w-6xl mx-auto w-full">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-[#D4AF37]/25 pb-5">
+        <!-- Royal Crest & Title -->
+        <div class="flex items-center gap-3 text-center md:text-left">
+          <div class="w-12 h-12 rounded-full border border-[#D4AF37] bg-gradient-to-br from-[#4D0C20] to-[#0A0A0C] flex items-center justify-center shadow-lg shadow-[#D4AF37]/20 shrink-0">
+            <!-- Royal Crown SVG -->
+            <svg class="w-6 h-6 text-[#F5D061]" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.28em] text-[#D4AF37] font-semibold">Imperial Brand Naming Ballot</p>
+            <h1 class="font-royal text-xl sm:text-2xl font-bold text-gold-gradient tracking-wider">THE ROYAL HOUSE OF JEWELS</h1>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Voter Lookup & Cloud Sync Status -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button id="btn-open-voter-lookup" class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[#D4AF37]/60 bg-[#0A0A0C]/80 text-[#F5D061] hover:bg-[#4D0C20]/70 transition flex items-center gap-2 shadow-md">
+            <svg class="w-4 h-4 text-[#D4AF37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+            </svg>
+            Already Participated? Login Here
+          </button>
+
+          <button id="btn-cloud-config" title="Database Connection Status" class="px-3 py-2.5 rounded-full text-xs border border-[#D4AF37]/30 bg-[#0A0A0C]/70 text-[#D4AF37] hover:border-[#F5D061] transition flex items-center gap-1.5">
+            <span id="db-status-dot" class="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+            <span id="db-status-label">Cloud Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Day Live Countdown Banner -->
+      <div class="mt-5 royal-glass rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-[#4D0C20] border border-[#D4AF37]/50 text-[#F5D061]">
+            5-Day Official Window
+          </span>
+          <span class="text-xs sm:text-sm text-[#F8F3E6]/85">Founding Voter Ballot Closes In:</span>
+        </div>
+
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+          <div class="bg-[#0A0A0C]/90 border border-[#D4AF37]/40 rounded-xl px-3 py-1.5 min-w-[58px]">
+            <div id="cd-days" class="font-royal text-lg sm:text-xl font-bold text-[#F5D061]">05</div>
+            <div class="text-[9px] uppercase tracking-widest text-[#D4AF37]/80">Days</div>
+          </div>
+          <div class="bg-[#0A0A0C]/90 border border-[#D4AF37]/40 rounded-xl px-3 py-1.5 min-w-[58px]">
+            <div id="cd-hours" class="font-royal text-lg sm:text-xl font-bold text-[#F5D061]">00</div>
+            <div class="text-[9px] uppercase tracking-widest text-[#D4AF37]/80">Hours</div>
+          </div>
+          <div class="bg-[#0A0A0C]/90 border border-[#D4AF37]/40 rounded-xl px-3 py-1.5 min-w-[58px]">
+            <div id="cd-mins" class="font-royal text-lg sm:text-xl font-bold text-[#F5D061]">00</div>
+            <div class="text-[9px] uppercase tracking-widest text-[#D4AF37]/80">Mins</div>
+          </div>
+          <div class="bg-[#0A0A0C]/90 border border-[#D4AF37]/40 rounded-xl px-3 py-1.5 min-w-[58px]">
+            <div id="cd-secs" class="font-royal text-lg sm:text-xl font-bold text-[#F5D061]">00</div>
+            <div class="text-[9px] uppercase tracking-widest text-[#D4AF37]/80">Secs</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 px-4 sm:px-8 py-4 max-w-5xl mx-auto w-full">
+
+      <!-- VOTING CLOSED SCREEN (Hidden unless 5-day timer expires) -->
+      <section id="view-voting-closed" class="hidden royal-glass rounded-3xl p-8 sm:p-12 text-center my-8 border border-[#D4AF37]">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#4D0C20] border border-[#F5D061] flex items-center justify-center">
+          <svg class="w-8 h-8 text-[#F5D061]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h2 class="font-royal text-2xl sm:text-4xl font-bold text-gold-gradient mb-3">Voting Officially Closed</h2>
+        <p class="text-sm sm:text-base text-[#F8F3E6]/80 max-w-xl mx-auto mb-6">
+          The 5-day Founding Voter window has concluded. Thank you to every esteemed guest, family member, and well-wisher who helped crown our jewellery house name.
+        </p>
+        <button onclick="openVoterLookupModal()" class="btn-royal-gold px-6 py-3 rounded-full text-sm">
+          View My Founding Voter VIP Pass
+        </button>
+      </section>
+
+      <!-- 3-STEP VOTING FLOW WRAPPER -->
+      <div id="voting-flow-wrapper">
+
+        <!-- Step Indicators -->
+        <div id="step-indicators" class="flex items-center justify-center gap-2 sm:gap-4 mb-6">
+          <div id="pill-step-1" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#F5D061] bg-[#4D0C20]/80 text-[#F5D061]">
+            <span class="w-5 h-5 rounded-full bg-[#F5D061] text-[#0A0A0C] flex items-center justify-center font-bold text-[11px]">1</span>
+            <span>Voter Identity</span>
+          </div>
+          <div class="w-6 h-[1px] bg-[#D4AF37]/40"></div>
+          <div id="pill-step-2" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#D4AF37]/30 bg-[#0A0A0C]/60 text-[#F8F3E6]/60">
+            <span class="w-5 h-5 rounded-full bg-[#0A0A0C] border border-[#D4AF37]/50 text-[#D4AF37] flex items-center justify-center font-bold text-[11px]">2</span>
+            <span>Choose Name</span>
+          </div>
+          <div class="w-6 h-[1px] bg-[#D4AF37]/40"></div>
+          <div id="pill-step-3" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#D4AF37]/30 bg-[#0A0A0C]/60 text-[#F8F3E6]/60">
+            <span class="w-5 h-5 rounded-full bg-[#0A0A0C] border border-[#D4AF37]/50 text-[#D4AF37] flex items-center justify-center font-bold text-[11px]">3</span>
+            <span>Quick Feedback</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: VOTER REGISTRATION & ANTI-DUPLICATE LOCK -->
+        <section id="step-1-section" class="royal-glass rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">Step 1 of 3 • Exclusive Ballot Access</span>
+            <h2 class="font-royal text-2xl sm:text-3xl font-bold text-gold-gradient mt-1">Founding Voter Registration</h2>
+            <p class="text-xs sm:text-sm text-[#F8F3E6]/75 mt-1.5">
+              One Person • One Mobile Number • One Sacred Vote. All fields are mandatory.
+            </p>
+          </div>
+
+          <form id="step-1-form" class="space-y-4" novalidate>
+            <!-- Anti-Bot Hidden Honeypot Field (Invisible to real humans) -->
+            <div style="position:absolute; left:-9999px; opacity:0; height:0; overflow:hidden;" aria-hidden="true">
+              <label for="website_url_hp">Leave this blank</label>
+              <input type="text" id="website_url_hp" name="website_url_hp" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- Full Name -->
+            <div>
+              <label for="voter-name" class="block text-xs uppercase tracking-wider text-[#F5D061] font-semibold mb-1.5">
+                Full Name <span class="text-[#D4AF37]">*</span>
+              </label>
+              <input
+                type="text"
+                id="voter-name"
+                required
+                placeholder="e.g., Aarav Sharma"
+                class="royal-input w-full px-4 py-3 text-sm"
+              />
+            </div>
+
+            <!-- 10-Digit Indian Mobile Number -->
+            <div>
+              <label for="voter-mobile" class="block text-xs uppercase tracking-wider text-[#F5D061] font-semibold mb-1.5">
+                10-Digit Indian Mobile Number <span class="text-[#D4AF37]">*</span>
+              </label>
+              <div class="flex items-center royal-input overflow-hidden">
+                <span class="px-3.5 py-3 text-sm font-semibold text-[#D4AF37] border-r border-[#D4AF37]/30 bg-[#4D0C20]/30">+91</span>
+                <input
+                  type="tel"
+                  id="voter-mobile"
+                  maxlength="10"
+                  inputmode="numeric"
+                  required
+                  placeholder="9876543210"
+                  class="bg-transparent w-full px-3.5 py-3 text-sm text-[#F8F3E6] focus:outline-none"
+                />
+              </div>
+              <p class="text-[11px] text-[#F8F3E6]/55 mt-1">Verified directly against our central registry. No SMS OTP required.</p>
+            </div>
+
+            <!-- Relationship with Owner / Brand -->
+            <div>
+              <label for="voter-relationship" class="block text-xs uppercase tracking-wider text-[#F5D061] font-semibold mb-1.5">
+                Relationship with Owner / Brand <span class="text-[#D4AF37]">*</span>
+              </label>
+              <select id="voter-relationship" required class="royal-input w-full px-4 py-3 text-sm">
+                <option value="" disabled selected>Select your relationship...</option>
+                <option value="Family">Family</option>
+                <option value="Friend">Friend</option>
+                <option value="Relative">Relative</option>
+                <option value="Colleague">Colleague</option>
+                <option value="Valued Customer">Valued Customer</option>
+                <option value="Well-Wisher">Well-Wisher</option>
+              </select>
+            </div>
+
+            <!-- Built-in Interactive Royal Human Verification Slider (Zero-Cost CAPTCHA) -->
+            <div class="pt-1">
+              <label class="block text-xs uppercase tracking-wider text-[#F5D061] font-semibold mb-1.5">
+                Royal Security Verification <span class="text-[#D4AF37]">*</span>
+              </label>
+              <div id="captcha-track" class="captcha-track flex items-center justify-center">
+                <div id="captcha-fill" class="captcha-fill" style="width: 0px;"></div>
+                <div id="captcha-thumb" class="captcha-thumb" title="Slide to verify">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
+                  </svg>
+                </div>
+                <span id="captcha-label" class="text-xs font-medium tracking-wider text-[#D4AF37]/85 pointer-events-none pl-6">
+                  Slide Gold Seal Right to Verify →
+                </span>
+              </div>
+              <!-- Optional Cloudflare Turnstile container if enabled -->
+              <div id="cf-turnstile-wrapper" class="mt-2"></div>
+            </div>
+
+            <div class="pt-3">
+              <button type="submit" id="btn-step-1-next" class="btn-royal-gold w-full py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2">
+                <span>Verify & Proceed to Brand Gallery</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- STEP 2: SELECT BRAND NAME (9 LUXURY SPARKLE GLASS CARDS) -->
+        <section id="step-2-section" class="hidden">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">Step 2 of 3 • Curated Brand Identity</span>
+            <h2 class="font-royal text-2xl sm:text-3xl font-bold text-gold-gradient mt-1">Select Your Favourite Brand Name</h2>
+            <p class="text-xs sm:text-sm text-[#F8F3E6]/75 mt-1">
+              Tap a name card below to illuminate it with royal gold sparkles, then continue to quick feedback.
+            </p>
+          </div>
+
+          <!-- 9 Brand Cards Centered 3x3 Responsive Grid -->
+          <div id="brand-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-7">
+            <!-- Dynamically injected via JS -->
+          </div>
+
+          <!-- Step 2 Navigation -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-2xl mx-auto">
+            <button type="button" id="btn-step-2-back" class="w-full sm:w-auto px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold border border-[#D4AF37]/40 text-[#F8F3E6]/80 hover:border-[#F5D061] hover:text-[#F5D061] transition">
+              ← Edit Voter Details
+            </button>
+            <button type="button" id="btn-step-2-next" disabled class="btn-royal-gold w-full sm:w-auto px-8 py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+              <span>Continue with <span id="selected-brand-btn-label">Selected Brand</span></span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 3: QUICK FEEDBACK QUESTIONNAIRE -->
+        <section id="step-3-section" class="hidden royal-glass rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto">
+          <div class="text-center mb-6">
+            <span class="text-xs uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">Step 3 of 3 • Final Impression</span>
+            <h2 class="font-royal text-2xl sm:text-3xl font-bold text-gold-gradient mt-1">Your Thoughts on <span id="feedback-brand-title" class="underline decoration-[#D4AF37]/60"></span></h2>
+            <p class="text-xs sm:text-sm text-[#F8F3E6]/75 mt-1">Help us refine the royal identity before locking in your official vote.</p>
+          </div>
+
+          <form id="step-3-form" class="space-y-6">
+            <!-- Question A: Multi/Single-select reasons -->
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold text-[#F5D061] mb-2.5">
+                A. Why did you like this jewellery brand name? <span class="text-[#D4AF37] text-xs font-normal">(Select one or more)</span>
+              </label>
+              <div id="q-reasons-group" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" data-val="Unique & Memorable" class="reason-pill text-left px-4 py-3 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition flex items-center justify-between">
+                  <span>Unique & Memorable</span>
+                  <span class="check-dot w-4 h-4 rounded-full border border-[#D4AF37]/60 flex items-center justify-center text-[10px]"></span>
+                </button>
+                <button type="button" data-val="Beautiful & Attractive" class="reason-pill text-left px-4 py-3 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition flex items-center justify-between">
+                  <span>Beautiful & Attractive</span>
+                  <span class="check-dot w-4 h-4 rounded-full border border-[#D4AF37]/60 flex items-center justify-center text-[10px]"></span>
+                </button>
+                <button type="button" data-val="Modern & Trendy" class="reason-pill text-left px-4 py-3 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition flex items-center justify-between">
+                  <span>Modern & Trendy</span>
+                  <span class="check-dot w-4 h-4 rounded-full border border-[#D4AF37]/60 flex items-center justify-center text-[10px]"></span>
+                </button>
+                <button type="button" data-val="Traditional & Elegant" class="reason-pill text-left px-4 py-3 rounded-xl text-xs sm:text-sm border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition flex items-center justify-between">
+                  <span>Traditional & Elegant</span>
+                  <span class="check-dot w-4 h-4 rounded-full border border-[#D4AF37]/60 flex items-center justify-center text-[10px]"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question B: Pronunciation -->
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold text-[#F5D061] mb-2.5">
+                B. How easy is this name to pronounce? <span class="text-[#D4AF37]">*</span>
+              </label>
+              <div id="q-pronounce-group" class="grid grid-cols-3 gap-2.5">
+                <button type="button" data-val="Very Easy" class="pronounce-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition">Very Easy</button>
+                <button type="button" data-val="Easy" class="pronounce-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition">Easy</button>
+                <button type="button" data-val="Difficult" class="pronounce-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition">Difficult</button>
+              </div>
+            </div>
+
+            <!-- Question C: Memorability -->
+            <div>
+              <label class="block text-xs sm:text-sm font-semibold text-[#F5D061] mb-2.5">
+                C. How likely are you to remember this name? <span class="text-[#D4AF37]">*</span>
+              </label>
+              <div id="q-remember-group" class="grid grid-cols-3 gap-2.5">
+                <button type="button" data-val="Very Likely" class="remember-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition">Very Likely</button>
+                <button type="button" data-val="Somewhat Likely" class="remember-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition">Somewhat Likely</button>
+                <button type="button" data-val="Not Sure" class="remember-pill py-2.5 px-3 rounded-xl text-xs sm:text-sm font-medium border border-[#D4AF37]/35 bg-[#0A0A0C]/75 text-[#F8F3E6]/85 hover:border-[#F5D061] transition">Not Sure</button>
+              </div>
+            </div>
+
+            <!-- Question D: Optional Suggestions -->
+            <div>
+              <label for="q-suggestions" class="block text-xs sm:text-sm font-semibold text-[#F5D061] mb-2">
+                D. Any other suggestions or blessings? <span class="text-[#F8F3E6]/50 font-normal">(Optional)</span>
+              </label>
+              <textarea id="q-suggestions" rows="2" placeholder="Share a tagline idea or your wishes for the brand..." class="royal-input w-full px-4 py-2.5 text-sm"></textarea>
+            </div>
+
+            <!-- Step 3 Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+              <button type="button" id="btn-step-3-back" class="w-full sm:w-auto px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold border border-[#D4AF37]/40 text-[#F8F3E6]/80 hover:border-[#F5D061] transition">
+                ← Change Brand Name
+              </button>
+              <button type="submit" id="btn-submit-vote" class="btn-royal-gold w-full sm:w-auto px-8 py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z"/>
+                </svg>
+                <span>Cast Official Royal Vote</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- STEP 4: DIGITAL VIP INVITATION / THANK YOU PASS -->
+        <section id="step-4-vip-section" class="hidden max-w-2xl mx-auto text-center">
+          <div class="mb-5">
+            <span class="px-3.5 py-1 rounded-full text-xs uppercase tracking-widest bg-[#4D0C20] border border-[#F5D061] text-[#F5D061] font-semibold">
+              Vote Permanently Recorded
+            </span>
+            <h2 class="font-royal text-2xl sm:text-4xl font-bold text-gold-gradient mt-3">Thank You, Founding Voter!</h2>
+            <p class="text-xs sm:text-sm text-[#F8F3E6]/80 mt-1">
+              Your royal selection has been sealed in our central ledger. Download your official VIP Founding Pass below.
+            </p>
+          </div>
+
+          <!-- Digital VIP Pass Card -->
+          <div id="vip-pass-card" class="relative rounded-3xl p-6 sm:p-8 border-2 border-[#F5D061] bg-gradient-to-br from-[#4D0C20] via-[#22050E] to-[#0A0A0C] shadow-2xl shadow-[#D4AF37]/30 overflow-hidden text-left mb-6">
+            <!-- Decorative Corner Ornaments -->
+            <div class="absolute top-3 right-3 opacity-20 pointer-events-none">
+              <svg class="w-24 h-24 text-[#F5D061]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z"/>
+              </svg>
+            </div>
+
+            <div class="flex items-center justify-between border-b border-[#D4AF37]/40 pb-4 mb-5">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-[#F5D061]">VIP Founding Invitation</p>
+                <h3 class="font-royal text-lg sm:text-xl font-bold text-gold-gradient">THE ROYAL HOUSE OF JEWELS</h3>
+              </div>
+              <div class="px-3 py-1 rounded-full border border-[#F5D061]/70 bg-[#0A0A0C]/70 text-[10px] font-bold tracking-widest text-[#F5D061]">
+                VERIFIED PASS
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-widest text-[#D4AF37]/80">Official Founding Voter</p>
+                <p id="vip-holder-text" class="font-royal text-xl sm:text-2xl font-bold text-[#F8F3E6] mt-0.5">
+                  Official Founding Voter – Guest (Family)
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#0A0A0C]/75 border border-[#D4AF37]/45 relative overflow-hidden">
+                <p class="text-[10px] uppercase tracking-widest text-[#D4AF37]">Crowned Brand Selection</p>
+                <p id="vip-selected-brand" class="font-royal text-2xl sm:text-3xl font-extrabold text-gold-gradient tracking-wider mt-1">
+                  RIVVA JEWELS
+                </p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-xs pt-1">
+                <div>
+                  <span class="text-[#D4AF37]/75 block text-[10px] uppercase tracking-wider">Registered Mobile</span>
+                  <span id="vip-mobile-mask" class="font-semibold text-[#F8F3E6]">+91 XXXXXX0000</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[#D4AF37]/75 block text-[10px] uppercase tracking-wider">Timestamp</span>
+                  <span id="vip-timestamp" class="font-semibold text-[#F8F3E6]">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download Pass Button (No Cancel Option) -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button type="button" id="btn-download-vip-pass" class="btn-royal-gold px-7 py-3.5 rounded-xl text-sm sm:text-base flex items-center justify-center gap-2 w-full sm:w-auto">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              <span>Download Official VIP Pass (PNG)</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer with Discreet Owner Lock Icon -->
+    <footer class="py-6 px-4 sm:px-8 max-w-6xl mx-auto w-full border-t border-[#D4AF37]/20 mt-10 flex items-center justify-between text-xs text-[#F8F3E6]/55">
+      <p>© 2026 The Royal House of Jewels • Official Founding Ballot</p>
+      <button id="btn-open-admin" title="Owner Admin Access" class="p-2 rounded-lg border border-transparent hover:border-[#D4AF37]/40 hover:text-[#F5D061] transition flex items-center gap-1.5">
+        <svg class="w-4 h-4 text-[#D4AF37]/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        <span class="sr-only">Owner Dashboard</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: VOTER LOGIN & VIEW-ONLY VOTING STATUS                        -->
+  <!-- ===================================================================== -->
+  <div id="modal-voter-lookup" class="hidden fixed inset-0 z-50 bg-[#0A0A0C]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="royal-glass rounded-3xl max-w-lg w-full p-6 sm:p-8 relative my-8 border border-[#D4AF37]">
+      <button onclick="closeModal('modal-voter-lookup')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0A0A0C]/80 border border-[#D4AF37]/40 text-[#F5D061] flex items-center justify-center hover:bg-[#4D0C20]">✕</button>
+
+      <div class="text-center mb-5">
+        <span class="text-[11px] uppercase tracking-[0.25em] text-[#D4AF37]">Central Registry Verification</span>
+        <h3 class="font-royal text-2xl font-bold text-gold-gradient mt-1">My Voting Status</h3>
+        <p class="text-xs text-[#F8F3E6]/75 mt-1">Enter your registered Full Name & 10-digit Mobile Number to retrieve your VIP pass.</p>
+      </div>
+
+      <!-- Lookup Form -->
+      <form id="voter-lookup-form" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#F5D061] font-semibold mb-1">Registered Full Name *</label>
+          <input type="text" id="lookup-name" required placeholder="Enter exact name used while voting" class="royal-input w-full px-4 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-[#F5D061] font-semibold mb-1">Registered 10-Digit Mobile Number *</label>
+          <input type="tel" id="lookup-mobile" maxlength="10" inputmode="numeric" required placeholder="10-digit mobile number" class="royal-input w-full px-4 py-2.5 text-sm" />
+        </div>
+        <button type="submit" id="btn-lookup-submit" class="btn-royal-gold w-full py-3 rounded-xl text-sm">
+          Verify & View My Confirmation
+        </button>
+      </form>
+
+      <!-- Lookup Error / Status Message -->
+      <div id="lookup-message" class="hidden mt-4 p-3.5 rounded-xl bg-[#4D0C20]/80 border border-[#F5D061]/60 text-xs sm:text-sm text-[#F5D061] text-center"></div>
+
+      <!-- View-Only Personal Record Result -->
+      <div id="lookup-result-box" class="hidden mt-5 pt-5 border-t border-[#D4AF37]/35 space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#4D0C20] border border-[#F5D061] text-[#F5D061]">
+            ✓ Official Vote Confirmed
+          </span>
+          <span id="res-timestamp" class="text-[11px] text-[#F8F3E6]/70"></span>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#0A0A0C]/85 border border-[#F5D061] text-center relative overflow-hidden">
+          <p class="text-[10px] uppercase tracking-widest text-[#D4AF37]">Your Selected Brand Name</p>
+          <p id="res-brand-name" class="font-royal text-2xl font-bold text-gold-gradient mt-1 tracking-wider"></p>
+          <p id="res-vip-badge" class="text-xs text-[#F5D061] mt-2 font-medium"></p>
+        </div>
+
+        <div class="bg-[#0A0A0C]/65 rounded-2xl p-4 border border-[#D4AF37]/25 space-y-2 text-xs">
+          <p class="text-[#D4AF37] font-semibold uppercase tracking-wider text-[10px]">Submitted Feedback Summary (Read-Only)</p>
+          <p><span class="text-[#F8F3E6]/60">A. Liked Because:</span> <span id="res-q-reasons" class="text-[#F8F3E6]"></span></p>
+          <p><span class="text-[#F8F3E6]/60">B. Pronunciation:</span> <span id="res-q-pronounce" class="text-[#F8F3E6]"></span></p>
+          <p><span class="text-[#F8F3E6]/60">C. Memorability:</span> <span id="res-q-remember" class="text-[#F8F3E6]"></span></p>
+          <p><span class="text-[#F8F3E6]/60">D. Suggestions:</span> <span id="res-q-suggestions" class="text-[#F8F3E6]"></span></p>
+        </div>
+
+        <button type="button" id="btn-download-lookup-pass" class="btn-royal-gold w-full py-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span>Download Founding Voter VIP Pass</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PASSWORD-PROTECTED OWNER ADMIN DASHBOARD (LIVE SYNC)         -->
+  <!-- ===================================================================== -->
+  <div id="modal-admin" class="hidden fixed inset-0 z-50 bg-[#0A0A0C]/92 backdrop-blur-lg flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="royal-glass rounded-3xl max-w-6xl w-full p-5 sm:p-8 relative my-auto border border-[#D4AF37] max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal('modal-admin')" class="sticky top-0 float-right w-9 h-9 rounded-full bg-[#0A0A0C] border border-[#D4AF37]/50 text-[#F5D061] flex items-center justify-center hover:bg-[#4D0C20] z-20">✕</button>
+
+      <!-- Admin Login Gate -->
+      <div id="admin-login-gate" class="max-w-md mx-auto py-8 text-center">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-[#4D0C20] border border-[#F5D061] flex items-center justify-center">
+          <svg class="w-7 h-7 text-[#F5D061]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <h3 class="font-royal text-2xl font-bold text-gold-gradient">Royal Owner Vault</h3>
+        <p class="text-xs text-[#F8F3E6]/70 mt-1 mb-5">Enter owner passcode to inspect live vote analytics & security logs.</p>
+        <form id="admin-login-form" class="space-y-3">
+          <input type="password" id="admin-password-input" placeholder="Enter Owner Password (Default: ROYAL2026)" required class="royal-input w-full px-4 py-3 text-sm text-center tracking-widest" />
+          <button type="submit" class="btn-royal-gold w-full py-3 rounded-xl text-sm">Unlock Live Dashboard</button>
+        </form>
+      </div>
+
+      <!-- Authenticated Live Owner Dashboard -->
+      <div id="admin-dashboard-content" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D4AF37]/30 pb-4 pr-10">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.25em] text-[#D4AF37]">Live Central Database Sync</span>
+            <h3 class="font-royal text-2xl sm:text-3xl font-bold text-gold-gradient">Owner Analytics & Security Monitor</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btn-reset-timer" class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#D4AF37]/50 bg-[#0A0A0C] text-[#F5D061] hover:bg-[#4D0C20] transition">
+              Reset 5-Day Timer
+            </button>
+            <button id="btn-export-csv" class="btn-royal-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <span>Download Excel / CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="p-4 rounded-2xl bg-[#0A0A0C]/85 border border-[#D4AF37]/35">
+            <p class="text-[10px] uppercase tracking-widest text-[#D4AF37]">Total Verified Votes</p>
+            <p id="stat-total-votes" class="font-royal text-2xl sm:text-3xl font-bold text-[#F5D061] mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0A0A0C]/85 border border-[#D4AF37]/35">
+            <p class="text-[10px] uppercase tracking-widest text-[#D4AF37]">Leading Brand Name</p>
+            <p id="stat-leading-brand" class="font-royal text-base sm:text-lg font-bold text-[#F8F3E6] mt-1.5 truncate">—</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#0A0A0C]/85 border border-[#D4AF37]/35">
+            <p class="text-[10px] uppercase tracking-widest text-[#D4AF37]">Unique IP Addresses</p>
+            <p id="stat-unique-ips" class="font-royal text-2xl sm:text-3xl font-bold text-[#F5D061] mt-1">0</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#4D0C20]/60 border border-[#F5D061]/60">
+            <p class="text-[10px] uppercase tracking-widest text-[#F5D061]">Flagged Alerts (Burst / IP)</p>
+            <p id="stat-flagged-count" class="font-royal text-2xl sm:text-3xl font-bold text-[#F5D061] mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Live Charts Row (Bar + Doughnut strictly in Maroon, Gold & Midnight Black) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 p-4 sm:p-5 rounded-2xl bg-[#0A0A0C]/85 border border-[#D4AF37]/35">
+            <h4 class="font-royal text-sm font-bold text-[#F5D061] mb-3 uppercase tracking-wider">Live Vote Count per Brand Name</h4>
+            <div class="h-64">
+              <canvas id="admin-bar-chart"></canvas>
+            </div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#0A0A0C]/85 border border-[#D4AF37]/35">
+            <h4 class="font-royal text-sm font-bold text-[#F5D061] mb-3 uppercase tracking-wider">Vote Share Distribution</h4>
+            <div class="h-64 flex items-center justify-center">
+              <canvas id="admin-pie-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <input type="text" id="admin-search-input" placeholder="Search by voter name, mobile, brand, IP, or relationship..." class="royal-input w-full sm:w-96 px-4 py-2.5 text-xs sm:text-sm" />
+          <label class="flex items-center gap-2 text-xs text-[#F5D061] cursor-pointer">
+            <input type="checkbox" id="admin-filter-flagged" class="accent-[#D4AF37] w-4 h-4" />
+            <span>Show Only Flagged Suspicious Votes (Burst / Duplicate IP)</span>
+          </label>
+        </div>
+
+        <!-- Live Voter Ledger Table -->
+        <div class="overflow-x-auto rounded-2xl border border-[#D4AF37]/35 bg-[#0A0A0C]/85">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[#D4AF37]/35 bg-[#4D0C20]/60 text-[#F5D061] uppercase tracking-wider text-[10px]">
+                <th class="p-3">Voter Name</th>
+                <th class="p-3">Mobile</th>
+                <th class="p-3">Relationship</th>
+                <th class="p-3">Selected Brand</th>
+                <th class="p-3">Feedback (A / B / C / D)</th>
+                <th class="p-3">IP & Security Flag</th>
+                <th class="p-3">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="admin-voters-tbody" class="divide-y divide-[#D4AF37]/15">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: FIREBASE CLOUD CONFIG MODAL (FOR EASY DEPLOYMENT)            -->
+  <!-- ===================================================================== -->
+  <div id="modal-firebase-setup" class="hidden fixed inset-0 z-50 bg-[#0A0A0C]/88 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="royal-glass rounded-3xl max-w-xl w-full p-6 sm:p-8 relative border border-[#D4AF37]">
+      <button onclick="closeModal('modal-firebase-setup')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0A0A0C] border border-[#D4AF37]/40 text-[#F5D061] flex items-center justify-center">✕</button>
+
+      <span class="text-[10px] uppercase tracking-[0.25em] text-[#D4AF37]">Live Central Database Setup</span>
+      <h3 class="font-royal text-2xl font-bold text-gold-gradient mt-1">Firebase Firestore Connection</h3>
+      <p class="text-xs text-[#F8F3E6]/80 mt-2 leading-relaxed">
+        This app connects automatically when hosted in an environment with Firebase configured, or you can paste your free Firebase Web App config JSON below for instant live cloud sync across all public links.
+      </p>
+
+      <div class="mt-4 space-y-3">
+        <label class="block text-xs font-semibold text-[#F5D061]">Paste Firebase Config JSON (apiKey, authDomain, projectId, etc.):</label>
+        <textarea id="firebase-config-textarea" rows="6" placeholder='{"apiKey":"AIza...","authDomain":"your-app.firebaseapp.com","projectId":"your-app","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="royal-input w-full p-3 text-xs font-mono"></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <span id="firebase-mode-badge" class="text-xs text-[#D4AF37]">Status: Checking connection...</span>
+          <button type="button" id="btn-save-firebase-config" class="btn-royal-gold px-5 py-2.5 rounded-xl text-xs">
+            Connect Live Database
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & FIREBASE FIRESTORE MODULE                         -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDoc,
+      getDocs,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // -----------------------------------------------------------------------
+    // 1. CONFIGURATION & CONSTANTS
+    // -----------------------------------------------------------------------
+    const BRAND_NAMES = [
+      "RIVVA JEWELS",
+      "VEYARA JEWELS",
+      "KAVIIRA JEWELS",
+      "NAVIRA JEWELS",
+      "AARVIKA JEWELS",
+      "VELIRA JEWELS",
+      "OJASVI JEWELS",
+      "HIRANYA JEWELS",
+      "TRIVA JEWELS"
+    ];
+
+    // Owner Admin Passcode (Change before public launch)
+    const ADMIN_PASSCODE = "ROYAL2026";
+
+    // Optional: Paste your permanent Firebase config here before uploading to Vercel/Netlify/Firebase Hosting
+    const HARDCODED_FIREBASE_CONFIG = null;
+    /* Example:
+    const HARDCODED_FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "123456789",
+      appId: "1:123456789:web:abcdef"
+    };
+    */
+
+    const appId = typeof __app_id !== "undefined" ? __app_id : "royal-jewels-ballot";
+
+    // Application State
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudConnected = false;
+    let inMemoryFallbackVotes = []; // Used only if Firebase config hasn't been added yet
+
+    let voterDraft = {
+      fullName: "",
+      mobile: "",
+      relationship: "",
+      selectedBrand: "",
+      reasons: [],
+      pronounce: "",
+      remember: "",
+      suggestions: "",
+      ipAddress: "Fetching...",
+      deviceFingerprint: "",
+      formOpenedAt: Date.now()
+    };
+
+    let isCaptchaVerified = false;
+    let latestSubmittedRecord = null;
+    let latestLookupRecord = null;
+    let allLiveVotes = [];
+    let barChartInstance = null;
+    let pieChartInstance = null;
+    let votingEndTimestamp = Date.now() + 5 * 24 * 60 * 60 * 1000; // Default 5 days from first load
+
+    // -----------------------------------------------------------------------
+    // 2. DEVICE FINGERPRINT & IP FETCH (ZERO-COST ANTI-FRAUD)
+    // -----------------------------------------------------------------------
+    function generateDeviceFingerprint() {
+      const raw = [
+        navigator.userAgent,
+        navigator.language,
+        screen.width + "x" + screen.height + "x" + screen.colorDepth,
+        Intl.DateTimeFormat().resolvedOptions().timeZone,
+        navigator.hardwareConcurrency || "4"
+      ].join("|");
+      let hash = 0;
+      for (let i = 0; i < raw.length; i++) {
+        const chr = raw.charCodeAt(i);
+        hash = (hash << 5) - hash + chr;
+        hash |= 0;
+      }
+      return "FP-" + Math.abs(hash).toString(36).toUpperCase();
+    }
+
+    async function fetchClientIP() {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch("https://api.ipify.org?format=json", { signal: controller.signal });
+        clearTimeout(timeoutId);
+        const data = await res.json();
+        voterDraft.ipAddress = data.ip || "Unknown";
+      } catch (err) {
+        voterDraft.ipAddress = "Unavailable";
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. FIREBASE INITIALIZATION & STRICT PATH HELPERS
+    // -----------------------------------------------------------------------
+    function getActiveFirebaseConfig() {
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        try {
+          return JSON.parse(__firebase_config);
+        } catch (e) {
+          console.warn("Invalid __firebase_config");
+        }
+      }
+      if (HARDCODED_FIREBASE_CONFIG && HARDCODED_FIREBASE_CONFIG.apiKey) {
+        return HARDCODED_FIREBASE_CONFIG;
+      }
+      if (window.__CUSTOM_FIREBASE_CONFIG__) {
+        return window.__CUSTOM_FIREBASE_CONFIG__;
+      }
+      return null;
+    }
+
+    async function initFirebase() {
+      const cfg = getActiveFirebaseConfig();
+      const statusLabel = document.getElementById("db-status-label");
+      const statusDot = document.getElementById("db-status-dot");
+      const modalBadge = document.getElementById("firebase-mode-badge");
+
+      if (!cfg) {
+        isCloudConnected = false;
+        statusLabel.textContent = "Setup Cloud DB";
+        statusDot.classList.remove("bg-[#D4AF37]");
+        statusDot.classList.add("bg-[#F5D061]");
+        modalBadge.textContent = "Status: Awaiting Firebase Config (Demo Sandbox Active)";
+        initCountdownTimer();
+        return;
+      }
+
+      try {
+        const app = initializeApp(cfg);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        isCloudConnected = true;
+        statusLabel.textContent = "Live Cloud Synced";
+        modalBadge.textContent = "Status: Connected to Live Firebase Firestore (" + cfg.projectId + ")";
+        await syncCountdownFromFirestore();
+        subscribeToLiveVotes();
+      } catch (error) {
+        console.error("Firebase init error:", error);
+        showToast("Cloud database connection issue. Check Firebase rules/config.", "error");
+      }
+    }
+
+    // Strict Path Rule: /artifacts/{appId}/public/data/{collectionName}
+    function getVotesCollectionRef() {
+      return collection(db, "artifacts", appId, "public", "data", "votes");
+    }
+
+    function getSettingsDocRef() {
+      return doc(db, "artifacts", appId, "public", "data", "settings", "ballotConfig");
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. 5-DAY LIVE COUNTDOWN TIMER (SYNCED WITH FIRESTORE)
+    // -----------------------------------------------------------------------
+    async function syncCountdownFromFirestore() {
+      if (!isCloudConnected || !currentUser) {
+        initCountdownTimer();
+        return;
+      }
+      try {
+        const snap = await getDoc(getSettingsDocRef());
+        if (snap.exists() && snap.data().endTimestamp) {
+          votingEndTimestamp = snap.data().endTimestamp;
+        } else {
+          votingEndTimestamp = Date.now() + 5 * 24 * 60 * 60 * 1000;
+          await setDoc(getSettingsDocRef(), { endTimestamp: votingEndTimestamp });
+        }
+      } catch (e) {
+        console.warn("Countdown sync fallback:", e);
+      }
+      initCountdownTimer();
+    }
+
+    let countdownInterval = null;
+    function initCountdownTimer() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const updateClock = () => {
+        const now = Date.now();
+        const diff = votingEndTimestamp - now;
+
+        if (diff <= 0) {
+          document.getElementById("cd-days").textContent = "00";
+          document.getElementById("cd-hours").textContent = "00";
+          document.getElementById("cd-mins").textContent = "00";
+          document.getElementById("cd-secs").textContent = "00";
+          document.getElementById("voting-flow-wrapper").classList.add("hidden");
+          document.getElementById("view-voting-closed").classList.remove("hidden");
+          clearInterval(countdownInterval);
+          return;
+        } else {
+          document.getElementById("voting-flow-wrapper").classList.remove("hidden");
+          document.getElementById("view-voting-closed").classList.add("hidden");
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      };
+
+      updateClock();
+      countdownInterval = setInterval(updateClock, 1000);
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. FLOATING GOLDEN DUST PARTICLES BACKGROUND
+    // -----------------------------------------------------------------------
+    function initGoldDustParticles() {
+      const canvas = document.getElementById("gold-dust-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 55 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.1 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.45 - 0.12,
+        alpha: Math.random() * 0.7 + 0.2,
+        pulse: Math.random() * Math.PI * 2
+      }));
+
+      function animateDust() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.pulse += 0.025;
+
+          if (p.y < -10) p.y = height + 10;
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.pulse));
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+          grad.addColorStop(0, `rgba(245, 208, 97, ${currentAlpha})`);
+          grad.addColorStop(0.5, `rgba(212, 175, 55, ${currentAlpha * 0.45})`);
+          grad.addColorStop(1, "rgba(212, 175, 55, 0)");
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(animateDust);
+      }
+      animateDust();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. INTERACTIVE ROYAL GOLD SLIDER CAPTCHA
+    // -----------------------------------------------------------------------
+    function initRoyalCaptcha() {
+      const track = document.getElementById("captcha-track");
+      const thumb = document.getElementById("captcha-thumb");
+      const fill = document.getElementById("captcha-fill");
+      const label = document.getElementById("captcha-label");
+
+      let isDragging = false;
+      let startX = 0;
+
+      const onStart = (clientX) => {
+        if (isCaptchaVerified) return;
+        isDragging = true;
+        startX = clientX - thumb.offsetLeft;
+      };
+
+      const onMove = (clientX) => {
+        if (!isDragging || isCaptchaVerified) return;
+        const maxLeft = track.clientWidth - thumb.clientWidth - 6;
+        let nextLeft = Math.max(3, Math.min(clientX - startX, maxLeft));
+        thumb.style.left = nextLeft + "px";
+        fill.style.width = nextLeft + thumb.clientWidth / 2 + "px";
+
+        if (nextLeft >= maxLeft - 4) {
+          isCaptchaVerified = true;
+          isDragging = false;
+          thumb.style.left = maxLeft + "px";
+          fill.style.width = "100%";
+          thumb.innerHTML = "✓";
+          label.textContent = "Royal Seal Verified";
+          label.classList.remove("pl-6");
+          label.classList.add("text-[#F5D061]", "font-bold");
+          triggerHaptic(30);
+        }
+      };
+
+      const onEnd = () => {
+        if (!isDragging || isCaptchaVerified) return;
+        isDragging = false;
+        thumb.style.left = "3px";
+        fill.style.width = "0px";
+      };
+
+      thumb.addEventListener("mousedown", (e) => onStart(e.clientX));
+      window.addEventListener("mousemove", (e) => onMove(e.clientX));
+      window.addEventListener("mouseup", onEnd);
+
+      thumb.addEventListener("touchstart", (e) => onStart(e.touches[0].clientX), { passive: true });
+      window.addEventListener("touchmove", (e) => onMove(e.touches[0].clientX), { passive: true });
+      window.addEventListener("touchend", onEnd);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. STEP NAVIGATION & 9 LUXURY SPARKLE BRAND CARDS
+    // -----------------------------------------------------------------------
+    function goToStep(stepNumber) {
+      ["step-1-section", "step-2-section", "step-3-section", "step-4-vip-section"].forEach((id) => {
+        document.getElementById(id).classList.add("hidden");
+      });
+
+      const progressBar = document.getElementById("top-progress-bar");
+      if (stepNumber === 1) {
+        document.getElementById("step-1-section").classList.remove("hidden");
+        progressBar.style.width = "33.33%";
+      } else if (stepNumber === 2) {
+        document.getElementById("step-2-section").classList.remove("hidden");
+        progressBar.style.width = "66.66%";
+      } else if (stepNumber === 3) {
+        document.getElementById("step-3-section").classList.remove("hidden");
+        document.getElementById("feedback-brand-title").textContent = voterDraft.selectedBrand;
+        progressBar.style.width = "100%";
+      } else if (stepNumber === 4) {
+        document.getElementById("step-4-vip-section").classList.remove("hidden");
+        document.getElementById("step-indicators").classList.add("hidden");
+        progressBar.style.width = "100%";
+      }
+
+      // Update Step Pills
+      [1, 2, 3].forEach((n) => {
+        const pill = document.getElementById(`pill-step-${n}`);
+        if (!pill) return;
+        if (n <= stepNumber) {
+          pill.className = "flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#F5D061] bg-[#4D0C20]/80 text-[#F5D061]";
+        } else {
+          pill.className = "flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#D4AF37]/30 bg-[#0A0A0C]/60 text-[#F8F3E6]/60";
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderBrandCards() {
+      const grid = document.getElementById("brand-cards-grid");
+      grid.innerHTML = "";
+
+      BRAND_NAMES.forEach((brand, index) => {
+        const card = document.createElement("div");
+        card.className = "brand-card p-6 sm:p-7 flex flex-col items-center justify-center text-center min-h-[145px]";
+        card.dataset.brand = brand;
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-[#D4AF37]/75 mb-3">
+            <span>No. 0${index + 1}</span>
+            <span class="selected-crown hidden px-2 py-0.5 rounded-full bg-[#F5D061] text-[#0A0A0C] font-extrabold text-[9px] tracking-wider flex items-center gap-1 shadow">
+              👑 SELECTED
+            </span>
+          </div>
+
+          <div class="relative inline-block py-2 px-3 brand-title-wrapper">
+            <h3 class="font-royal text-xl sm:text-2xl font-bold tracking-[0.12em] text-gold-gradient relative z-10">
+              ${brand}
+            </h3>
+            <div class="sparkles-layer absolute inset-0 pointer-events-none"></div>
+          </div>
+
+          <p class="text-[11px] text-[#F8F3E6]/50 mt-2 tracking-widest uppercase">Tap to Crown</p>
+        `;
+
+        // 3D Tilt on Mouse / Touch Move
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / rect.height) * -12;
+          const rotateY = ((x - rect.width / 2) / rect.width) * 12;
+          card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = card.classList.contains("selected")
+            ? "translateY(-4px) scale(1.015)"
+            : "perspective(700px) rotateX(0deg) rotateY(0deg)";
+        });
+
+        // Card Selection with Sparkles & Haptic Feedback
+        card.addEventListener("click", () => {
+          triggerHaptic([25, 30, 40]);
+          voterDraft.selectedBrand = brand;
+
+          document.querySelectorAll(".brand-card").forEach((c) => {
+            c.classList.remove("selected");
+            c.style.transform = "";
+            c.querySelector(".selected-crown").classList.add("hidden");
+            c.querySelector(".sparkles-layer").innerHTML = "";
+          });
+
+          card.classList.add("selected");
+          card.querySelector(".selected-crown").classList.remove("hidden");
+          injectTwinklingSparkles(card.querySelector(".sparkles-layer"));
+
+          const nextBtn = document.getElementById("btn-step-2-next");
+          nextBtn.disabled = false;
+          document.getElementById("selected-brand-btn-label").textContent = brand;
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function injectTwinklingSparkles(container) {
+      const positions = [
+        { top: "-8%", left: "6%", delay: "0s", size: 15 },
+        { top: "-12%", left: "48%", delay: "0.35s", size: 18 },
+        { top: "-6%", left: "88%", delay: "0.7s", size: 14 },
+        { top: "68%", left: "12%", delay: "0.5s", size: 14 },
+        { top: "72%", left: "82%", delay: "0.2s", size: 17 },
+        { top: "28%", left: "-4%", delay: "0.85s", size: 13 },
+        { top: "30%", left: "96%", delay: "0.45s", size: 13 }
+      ];
+
+      container.innerHTML = positions
+        .map(
+          (pos) => `
+        <svg class="sparkle-star" style="top:${pos.top}; left:${pos.left}; width:${pos.size}px; height:${pos.size}px; animation-delay:${pos.delay};" viewBox="0 0 24 24" fill="#F5D061">
+          <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+        </svg>
+      `
+        )
+        .join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. STEP 1 VALIDATION & CENTRAL DATABASE DUPLICATE / IP RATE CHECK
+    // -----------------------------------------------------------------------
+    document.getElementById("step-1-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // 1. Honeypot Check
+      if (document.getElementById("website_url_hp").value.trim() !== "") {
+        showToast("Automated submission blocked.", "error");
+        return;
+      }
+
+      // 2. Minimum Form Fill Time Check (at least 3.5 seconds)
+      const elapsedSeconds = (Date.now() - voterDraft.formOpenedAt) / 1000;
+      if (elapsedSeconds < 3.5) {
+        showToast("Please take a moment to review your details before proceeding.", "error");
+        return;
+      }
+
+      // 3. Royal Slider Captcha Check
+      if (!isCaptchaVerified) {
+        showToast("Please slide the Royal Gold Seal to verify you are human.", "error");
+        return;
+      }
+
+      const fullName = document.getElementById("voter-name").value.trim();
+      const mobile = document.getElementById("voter-mobile").value.trim().replace(/\D/g, "");
+      const relationship = document.getElementById("voter-relationship").value;
+
+      if (fullName.length < 2) {
+        showToast("Please enter your complete Full Name.", "error");
+        return;
+      }
+
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        showToast("Please enter a valid 10-digit Indian mobile number.", "error");
+        return;
+      }
+
+      if (!relationship) {
+        showToast("Please select your relationship with the owner / brand.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("btn-step-1-next");
+      btn.disabled = true;
+      btn.innerHTML = `<span>Checking Central Registry...</span>`;
+
+      try {
+        const existingRecords = await fetchAllVotesFromDB();
+
+        // Check One Person - One Vote - One Mobile Number
+        const duplicateMobile = existingRecords.find((v) => v.mobile === mobile);
+        if (duplicateMobile) {
+          showToast("This mobile number has already cast its vote! Use 'Already Participated? Login Here' to view your VIP Pass.", "error");
+          btn.disabled = false;
+          btn.innerHTML = `<span>Verify & Proceed to Brand Gallery</span>`;
+          return;
+        }
+
+        // Check Device Fingerprint Lock (prevents repeated votes from same browser/device with fake numbers)
+        const fp = voterDraft.deviceFingerprint;
+        const sameDeviceCount = existingRecords.filter((v) => v.deviceFingerprint === fp).length;
+        if (sameDeviceCount >= 1) {
+          showToast("A vote has already been registered from this device. One Person – One Vote policy applies.", "error");
+          btn.disabled = false;
+          btn.innerHTML = `<span>Verify & Proceed to Brand Gallery</span>`;
+          return;
+        }
+
+        // Check IP Rate Limit (Max 3 votes per IP within 1 hour)
+        const oneHourAgo = Date.now() - 60 * 60 * 1000;
+        if (voterDraft.ipAddress && voterDraft.ipAddress !== "Unavailable" && voterDraft.ipAddress !== "Fetching...") {
+          const recentFromSameIP = existingRecords.filter(
+            (v) => v.ipAddress === voterDraft.ipAddress && v.timestampMs >= oneHourAgo
+          );
+          if (recentFromSameIP.length >= 3) {
+            showToast("Hourly voting limit reached from this network IP. Please try again later.", "error");
+            btn.disabled = false;
+            btn.innerHTML = `<span>Verify & Proceed to Brand Gallery</span>`;
+            return;
+          }
+        }
+
+        voterDraft.fullName = fullName;
+        voterDraft.mobile = mobile;
+        voterDraft.relationship = relationship;
+
+        triggerHaptic(35);
+        goToStep(2);
+      } catch (err) {
+        console.error(err);
+        showToast("Unable to verify registry right now. Please try again.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Verify & Proceed to Brand Gallery</span>`;
+      }
+    });
+
+    document.getElementById("btn-step-2-back").addEventListener("click", () => goToStep(1));
+    document.getElementById("btn-step-2-next").addEventListener("click", () => {
+      if (!voterDraft.selectedBrand) return;
+      triggerHaptic(30);
+      goToStep(3);
+    });
+    document.getElementById("btn-step-3-back").addEventListener("click", () => goToStep(2));
+
+    // -----------------------------------------------------------------------
+    // 9. STEP 3 QUESTIONNAIRE PILLS & FINAL VOTE SUBMISSION
+    // -----------------------------------------------------------------------
+    document.querySelectorAll(".reason-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        triggerHaptic(15);
+        const val = btn.dataset.val;
+        const idx = voterDraft.reasons.indexOf(val);
+        const dot = btn.querySelector(".check-dot");
+
+        if (idx === -1) {
+          voterDraft.reasons.push(val);
+          btn.classList.add("border-[#F5D061]", "bg-[#4D0C20]/80", "text-[#F5D061]");
+          dot.innerHTML = "✓";
+          dot.classList.add("bg-[#F5D061]", "text-[#0A0A0C]");
+        } else {
+          voterDraft.reasons.splice(idx, 1);
+          btn.classList.remove("border-[#F5D061]", "bg-[#4D0C20]/80", "text-[#F5D061]");
+          dot.innerHTML = "";
+          dot.classList.remove("bg-[#F5D061]", "text-[#0A0A0C]");
+        }
+      });
+    });
+
+    document.querySelectorAll(".pronounce-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        triggerHaptic(15);
+        voterDraft.pronounce = btn.dataset.val;
+        document.querySelectorAll(".pronounce-pill").forEach((b) =>
+          b.classList.remove("border-[#F5D061]", "bg-[#4D0C20]/85", "text-[#F5D061]", "font-bold")
+        );
+        btn.classList.add("border-[#F5D061]", "bg-[#4D0C20]/85", "text-[#F5D061]", "font-bold");
+      });
+    });
+
+    document.querySelectorAll(".remember-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        triggerHaptic(15);
+        voterDraft.remember = btn.dataset.val;
+        document.querySelectorAll(".remember-pill").forEach((b) =>
+          b.classList.remove("border-[#F5D061]", "bg-[#4D0C20]/85", "text-[#F5D061]", "font-bold")
+        );
+        btn.classList.add("border-[#F5D061]", "bg-[#4D0C20]/85", "text-[#F5D061]", "font-bold");
+      });
+    });
+
+    document.getElementById("step-3-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (voterDraft.reasons.length === 0) {
+        showToast("Please select at least one reason why you liked this brand name.", "error");
+        return;
+      }
+      if (!voterDraft.pronounce) {
+        showToast("Please rate how easy the name is to pronounce.", "error");
+        return;
+      }
+      if (!voterDraft.remember) {
+        showToast("Please select how likely you are to remember this name.", "error");
+        return;
+      }
+
+      const submitBtn = document.getElementById("btn-submit-vote");
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Sealing Royal Vote in Cloud...</span>`;
+
+      const now = new Date();
+      const formattedDate = now.toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+
+      const voteRecord = {
+        fullName: voterDraft.fullName,
+        fullNameNormalized: voterDraft.fullName.trim().toLowerCase(),
+        mobile: voterDraft.mobile,
+        relationship: voterDraft.relationship,
+        selectedBrand: voterDraft.selectedBrand,
+        reasons: voterDraft.reasons,
+        pronounce: voterDraft.pronounce,
+        remember: voterDraft.remember,
+        suggestions: document.getElementById("q-suggestions").value.trim() || "—",
+        ipAddress: voterDraft.ipAddress,
+        deviceFingerprint: voterDraft.deviceFingerprint,
+        timestampMs: Date.now(),
+        timestampFormatted: formattedDate
+      };
+
+      try {
+        if (isCloudConnected && currentUser) {
+          // Use mobile number as Document ID so Firestore guarantees 1 document per mobile number
+          const voteDocRef = doc(db, "artifacts", appId, "public", "data", "votes", voterDraft.mobile);
+          const existingSnap = await getDoc(voteDocRef);
+          if (existingSnap.exists()) {
+            showToast("Vote already exists for this mobile number!", "error");
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span>Cast Official Royal Vote</span>`;
+            return;
+          }
+          await setDoc(voteDocRef, voteRecord);
+        } else {
+          inMemoryFallbackVotes.push(voteRecord);
+          allLiveVotes = [...inMemoryFallbackVotes];
+        }
+
+        latestSubmittedRecord = voteRecord;
+        populateVIPPassUI(voteRecord);
+        triggerHaptic([50, 40, 80]);
+        goToStep(4);
+        showToast("Your Official Founding Vote has been recorded!", "success");
+      } catch (err) {
+        console.error("Vote submission error:", err);
+        showToast("Failed to save vote to database. Please check connection.", "error");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>Cast Official Royal Vote</span>`;
+      }
+    });
+
+    function populateVIPPassUI(record) {
+      document.getElementById("vip-holder-text").textContent =
+        `Official Founding Voter – ${record.fullName} (${record.relationship})`;
+      document.getElementById("vip-selected-brand").textContent = record.selectedBrand;
+      document.getElementById("vip-mobile-mask").textContent =
+        `+91 ${record.mobile.slice(0, 2)}XXXX${record.mobile.slice(6)}`;
+      document.getElementById("vip-timestamp").textContent = record.timestampFormatted;
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. HIGH-RES DOWNLOADABLE VIP PASS PNG GENERATOR (CANVAS)
+    // -----------------------------------------------------------------------
+    function downloadVIPPassPNG(record) {
+      if (!record) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 640;
+      const ctx = canvas.getContext("2d");
+
+      // Background Royal Maroon & Midnight Black Gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 640);
+      bgGrad.addColorStop(0, "#4D0C20");
+      bgGrad.addColorStop(0.5, "#260510");
+      bgGrad.addColorStop(1, "#0A0A0C");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1080, 640);
+
+      // Outer & Inner Gold Metallic Frames
+      ctx.strokeStyle = "#F5D061";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, 1032, 592);
+
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(40, 40, 1000, 560);
+
+      // Header Subtitle
+      ctx.fillStyle = "#D4AF37";
+      ctx.font = "600 20px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("OFFICIAL FOUNDING VOTER • VIP INVITATION PASS", 76, 105);
+
+      // Brand House Title
+      ctx.fillStyle = "#F5D061";
+      ctx.font = "bold 40px 'Cinzel', Georgia, serif";
+      ctx.fillText("THE ROYAL HOUSE OF JEWELS", 76, 158);
+
+      // Divider Line
+      ctx.strokeStyle = "rgba(212, 175, 55, 0.4)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(76, 185);
+      ctx.lineTo(1004, 185);
+      ctx.stroke();
+
+      // Holder Name & Relationship
+      ctx.fillStyle = "rgba(248, 243, 230, 0.72)";
+      ctx.font = "500 20px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("ISSUED TO:", 76, 238);
+
+      ctx.fillStyle = "#F8F3E6";
+      ctx.font = "bold 34px 'Cinzel', Georgia, serif";
+      ctx.fillText(`Official Founding Voter – ${record.fullName} (${record.relationship})`, 76, 285);
+
+      // Highlight Box for Crowned Brand Name
+      ctx.fillStyle = "rgba(10, 10, 12, 0.78)";
+      ctx.fillRect(76, 325, 928, 145);
+      ctx.strokeStyle = "#F5D061";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(76, 325, 928, 145);
+
+      ctx.fillStyle = "#D4AF37";
+      ctx.font = "600 18px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("CROWNED BRAND NAME SELECTION", 108, 368);
+
+      ctx.fillStyle = "#F5D061";
+      ctx.font = "bold 52px 'Cinzel', Georgia, serif";
+      ctx.fillText(`✦  ${record.selectedBrand}  ✦`, 108, 434);
+
+      // Footer Metadata
+      ctx.fillStyle = "#D4AF37";
+      ctx.font = "600 18px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`VERIFIED MOBILE: +91 ${record.mobile.slice(0, 2)}XXXX${record.mobile.slice(6)}`, 76, 540);
+      ctx.fillText(`SEALED ON: ${record.timestampFormatted}`, 620, 540);
+
+      const link = document.createElement("a");
+      link.download = `Founding-Voter-VIP-Pass-${record.fullName.replace(/\s+/g, "-")}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("VIP Founding Pass downloaded!", "success");
+    }
+
+    document.getElementById("btn-download-vip-pass").addEventListener("click", () => {
+      downloadVIPPassPNG(latestSubmittedRecord);
+    });
+
+    document.getElementById("btn-download-lookup-pass").addEventListener("click", () => {
+      downloadVIPPassPNG(latestLookupRecord);
+    });
+
+    // -----------------------------------------------------------------------
+    // 11. VOTER LOGIN & PERSONAL VIEW-ONLY CONFIRMATION (CENTRAL DB)
+    // -----------------------------------------------------------------------
+    window.openVoterLookupModal = function () {
+      document.getElementById("lookup-message").classList.add("hidden");
+      document.getElementById("lookup-result-box").classList.add("hidden");
+      document.getElementById("modal-voter-lookup").classList.remove("hidden");
+    };
+
+    document.getElementById("btn-open-voter-lookup").addEventListener("click", openVoterLookupModal);
+
+    document.getElementById("voter-lookup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const inputName = document.getElementById("lookup-name").value.trim().toLowerCase();
+      const inputMobile = document.getElementById("lookup-mobile").value.trim().replace(/\D/g, "");
+      const msgBox = document.getElementById("lookup-message");
+      const resBox = document.getElementById("lookup-result-box");
+
+      msgBox.classList.add("hidden");
+      resBox.classList.add("hidden");
+
+      if (!/^[6-9]\d{9}$/.test(inputMobile)) {
+        msgBox.textContent = "Please enter a valid 10-digit Indian mobile number.";
+        msgBox.classList.remove("hidden");
+        return;
+      }
+
+      const btn = document.getElementById("btn-lookup-submit");
+      btn.disabled = true;
+      btn.textContent = "Searching Central Database...";
+
+      try {
+        let matchedRecord = null;
+
+        if (isCloudConnected && currentUser) {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "votes", inputMobile);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            matchedRecord = snap.data();
+          }
+        } else {
+          matchedRecord = inMemoryFallbackVotes.find((v) => v.mobile === inputMobile) || null;
+        }
+
+        if (!matchedRecord) {
+          msgBox.textContent = "No previous voting record found.";
+          msgBox.classList.remove("hidden");
+          return;
+        }
+
+        // Strict Full Name + Mobile identity matching
+        if (matchedRecord.fullName.trim().toLowerCase() !== inputName) {
+          msgBox.textContent = "Access Denied: Full Name does not match the registered mobile number.";
+          msgBox.classList.remove("hidden");
+          return;
+        }
+
+        latestLookupRecord = matchedRecord;
+        document.getElementById("res-timestamp").textContent = matchedRecord.timestampFormatted;
+        document.getElementById("res-brand-name").textContent = `✦ ${matchedRecord.selectedBrand} ✦`;
+        document.getElementById("res-vip-badge").textContent =
+          `Official Founding Voter – ${matchedRecord.fullName} (${matchedRecord.relationship})`;
+        document.getElementById("res-q-reasons").textContent = (matchedRecord.reasons || []).join(", ");
+        document.getElementById("res-q-pronounce").textContent = matchedRecord.pronounce;
+        document.getElementById("res-q-remember").textContent = matchedRecord.remember;
+        document.getElementById("res-q-suggestions").textContent = matchedRecord.suggestions || "—";
+
+        resBox.classList.remove("hidden");
+        triggerHaptic(30);
+      } catch (err) {
+        console.error(err);
+        msgBox.textContent = "Error querying central database. Please try again.";
+        msgBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify & View My Confirmation";
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 12. PASSWORD-PROTECTED OWNER ADMIN DASHBOARD (LIVE REAL-TIME SYNC)
+    // -----------------------------------------------------------------------
+    async function fetchAllVotesFromDB() {
+      if (isCloudConnected && currentUser) {
+        const snap = await getDocs(getVotesCollectionRef());
+        const list = [];
+        snap.forEach((d) => list.push(d.data()));
+        return list;
+      }
+      return [...inMemoryFallbackVotes];
+    }
+
+    function subscribeToLiveVotes() {
+      if (!isCloudConnected || !currentUser) return;
+      onSnapshot(
+        getVotesCollectionRef(),
+        (snapshot) => {
+          const list = [];
+          snapshot.forEach((docSnap) => list.push(docSnap.data()));
+          allLiveVotes = list;
+          if (!document.getElementById("admin-dashboard-content").classList.contains("hidden")) {
+            renderAdminAnalytics();
+          }
+        },
+        (error) => {
+          console.error("Live snapshot error:", error);
+        }
+      );
+    }
+
+    document.getElementById("btn-open-admin").addEventListener("click", () => {
+      document.getElementById("modal-admin").classList.remove("hidden");
+    });
+
+    document.getElementById("admin-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("admin-password-input").value;
+      if (pass !== ADMIN_PASSCODE) {
+        showToast("Invalid Owner Password.", "error");
+        return;
+      }
+
+      document.getElementById("admin-login-gate").classList.add("hidden");
+      document.getElementById("admin-dashboard-content").classList.remove("hidden");
+
+      if (!isCloudConnected) {
+        allLiveVotes = [...inMemoryFallbackVotes];
+      }
+      renderAdminAnalytics();
+    });
+
+    // Fraud / Suspicious Burst & Duplicate IP Analyzer
+    function computeSecurityFlags(votes) {
+      const sorted = [...votes].sort((a, b) => a.timestampMs - b.timestampMs);
+      const ipCounts = {};
+      sorted.forEach((v) => {
+        if (v.ipAddress && v.ipAddress !== "Unavailable") {
+          ipCounts[v.ipAddress] = (ipCounts[v.ipAddress] || 0) + 1;
+        }
+      });
+
+      return sorted.map((v, idx) => {
+        const flags = [];
+        // Flag 1: Multiple votes from identical IP
+        if (v.ipAddress && ipCounts[v.ipAddress] > 1) {
+          flags.push(`Shared IP (${ipCounts[v.ipAddress]}x)`);
+        }
+        // Flag 2: Burst of >= 3 votes within 60 seconds
+        const withinOneMin = sorted.filter(
+          (other) => Math.abs(other.timestampMs - v.timestampMs) <= 60 * 1000
+        );
+        if (withinOneMin.length >= 3) {
+          flags.push(`Rapid Burst (${withinOneMin.length}/min)`);
+        }
+        return {
+          ...v,
+          securityFlags: flags,
+          isSuspicious: flags.length > 0
+        };
+      });
+    }
+
+    function renderAdminAnalytics() {
+      const enriched = computeSecurityFlags(allLiveVotes);
+      const searchTerm = document.getElementById("admin-search-input").value.trim().toLowerCase();
+      const onlyFlagged = document.getElementById("admin-filter-flagged").checked;
+
+      // KPI Stats
+      document.getElementById("stat-total-votes").textContent = enriched.length;
+      const uniqueIPs = new Set(enriched.map((v) => v.ipAddress).filter(Boolean));
+      document.getElementById("stat-unique-ips").textContent = uniqueIPs.size;
+      document.getElementById("stat-flagged-count").textContent = enriched.filter((v) => v.isSuspicious).length;
+
+      // Brand Tally
+      const tally = {};
+      BRAND_NAMES.forEach((b) => (tally[b] = 0));
+      enriched.forEach((v) => {
+        if (tally[v.selectedBrand] !== undefined) tally[v.selectedBrand]++;
+      });
+
+      const sortedBrands = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+      document.getElementById("stat-leading-brand").textContent =
+        sortedBrands[0] && sortedBrands[0][1] > 0
+          ? `${sortedBrands[0][0]} (${sortedBrands[0][1]})`
+          : "No votes yet";
+
+      renderAdminCharts(tally);
+
+      // Filter Table Rows
+      const filtered = enriched
+        .filter((v) => {
+          if (onlyFlagged && !v.isSuspicious) return false;
+          if (!searchTerm) return true;
+          return (
+            v.fullName.toLowerCase().includes(searchTerm) ||
+            v.mobile.includes(searchTerm) ||
+            v.selectedBrand.toLowerCase().includes(searchTerm) ||
+            v.relationship.toLowerCase().includes(searchTerm) ||
+            (v.ipAddress || "").toLowerCase().includes(searchTerm)
+          );
+        })
+        .reverse();
+
+      const tbody = document.getElementById("admin-voters-tbody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-[#F8F3E6]/50">No matching voter records found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (v) => `
+        <tr class="hover:bg-[#4D0C20]/30 transition ${v.isSuspicious ? "bg-[#4D0C20]/45" : ""}">
+          <td class="p-3 font-semibold text-[#F8F3E6]">${escapeHTML(v.fullName)}</td>
+          <td class="p-3 text-[#F5D061] font-mono">+91 ${escapeHTML(v.mobile)}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-[#0A0A0C] border border-[#D4AF37]/40 text-[#D4AF37]">${escapeHTML(v.relationship)}</span></td>
+          <td class="p-3 font-royal font-bold text-[#F5D061]">${escapeHTML(v.selectedBrand)}</td>
+          <td class="p-3 text-[11px] text-[#F8F3E6]/85 max-w-xs">
+            <div><strong class="text-[#D4AF37]">Why:</strong> ${escapeHTML((v.reasons || []).join(", "))}</div>
+            <div><strong class="text-[#D4AF37]">Pronounce:</strong> ${escapeHTML(v.pronounce)} • <strong class="text-[#D4AF37]">Recall:</strong> ${escapeHTML(v.remember)}</div>
+            <div class="italic text-[#F8F3E6]/65"><strong class="text-[#D4AF37]">Note:</strong> ${escapeHTML(v.suggestions || "—")}</div>
+          </td>
+          <td class="p-3">
+            <div class="font-mono text-[11px] text-[#F8F3E6]/80">${escapeHTML(v.ipAddress || "—")}</div>
+            ${
+              v.isSuspicious
+                ? `<span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#F5D061] text-[#0A0A0C] font-bold text-[10px]">⚠ ${escapeHTML(v.securityFlags.join(" | "))}</span>`
+                : `<span class="inline-block mt-1 text-[10px] text-[#D4AF37]/70">✓ Clean</span>`
+            }
+          </td>
+          <td class="p-3 text-[11px] text-[#F8F3E6]/70 whitespace-nowrap">${escapeHTML(v.timestampFormatted)}</td>
+        </tr>
+      `
+        )
+        .join("");
+    }
+
+    function renderAdminCharts(tally) {
+      const labels = BRAND_NAMES.map((b) => b.replace(" JEWELS", ""));
+      const values = BRAND_NAMES.map((b) => tally[b]);
+
+      // Strict Maroon, Gold & Midnight Black Palette for Charts
+      const palette = [
+        "#F5D061",
+        "#D4AF37",
+        "#8A1C3B",
+        "#B88E1E",
+        "#4D0C20",
+        "#E6C252",
+        "#6B122C",
+        "#C59B27",
+        "#3B0918"
+      ];
+
+      const barCtx = document.getElementById("admin-bar-chart").getContext("2d");
+      if (barChartInstance) barChartInstance.destroy();
+      barChartInstance = new Chart(barCtx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Votes",
+              data: values,
+              backgroundColor: palette,
+              borderColor: "#F5D061",
+              borderWidth: 1,
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              ticks: { color: "#F5D061", font: { size: 11 } },
+              grid: { color: "rgba(212, 175, 55, 0.1)" }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: { color: "#F8F3E6", stepSize: 1 },
+              grid: { color: "rgba(212, 175, 55, 0.12)" }
+            }
+          }
+        }
+      });
+
+      const pieCtx = document.getElementById("admin-pie-chart").getContext("2d");
+      if (pieChartInstance) pieChartInstance.destroy();
+      pieChartInstance = new Chart(pieCtx, {
+        type: "doughnut",
+        data: {
+          labels,
+          datasets: [
+            {
+              data: values,
+              backgroundColor: palette,
+              borderColor: "#0A0A0C",
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: "#F8F3E6", boxWidth: 10, font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    document.getElementById("admin-search-input").addEventListener("input", renderAdminAnalytics);
+    document.getElementById("admin-filter-flagged").addEventListener("change", renderAdminAnalytics);
+
+    // Reset 5-Day Timer from Admin Panel
+    document.getElementById("btn-reset-timer").addEventListener("click", async () => {
+      votingEndTimestamp = Date.now() + 5 * 24 * 60 * 60 * 1000;
+      if (isCloudConnected && currentUser) {
+        await setDoc(getSettingsDocRef(), { endTimestamp: votingEndTimestamp });
+      }
+      initCountdownTimer();
+      showToast("5-Day Countdown Timer has been reset!", "success");
+    });
+
+    // One-Click CSV / Excel Download
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const enriched = computeSecurityFlags(allLiveVotes);
+      if (enriched.length === 0) {
+        showToast("No votes available to export yet.", "error");
+        return;
+      }
+
+      const headers = [
+        "Full Name",
+        "Mobile Number",
+        "Relationship",
+        "Selected Brand",
+        "Why Liked",
+        "Pronunciation",
+        "Memorability",
+        "Suggestions",
+        "IP Address",
+        "Security Flag",
+        "Timestamp"
+      ];
+
+      const rows = enriched.map((v) => [
+        v.fullName,
+        `+91 ${v.mobile}`,
+        v.relationship,
+        v.selectedBrand,
+        (v.reasons || []).join("; "),
+        v.pronounce,
+        v.remember,
+        v.suggestions || "",
+        v.ipAddress || "",
+        v.isSuspicious ? v.securityFlags.join(" | ") : "Clean",
+        v.timestampFormatted
+      ]);
+
+      const csvContent =
+        "\uFEFF" +
+        [headers, ...rows]
+          .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Royal-Jewellery-Brand-Votes-${new Date().toISOString().slice(0, 10)}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showToast("Excel / CSV report exported!", "success");
+    });
+
+    // -----------------------------------------------------------------------
+    // 13. FIREBASE SETUP MODAL & UTILITIES
+    // -----------------------------------------------------------------------
+    document.getElementById("btn-cloud-config").addEventListener("click", () => {
+      document.getElementById("modal-firebase-setup").classList.remove("hidden");
+    });
+
+    document.getElementById("btn-save-firebase-config").addEventListener("click", async () => {
+      const raw = document.getElementById("firebase-config-textarea").value.trim();
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast("Invalid Firebase config: apiKey and projectId are required.", "error");
+          return;
+        }
+        window.__CUSTOM_FIREBASE_CONFIG__ = parsed;
+        await initFirebase();
+        closeModal("modal-firebase-setup");
+        showToast("Connected to live Firebase Firestore database!", "success");
+      } catch (e) {
+        showToast("Please paste valid JSON format.", "error");
+      }
+    });
+
+    window.closeModal = function (id) {
+      document.getElementById(id).classList.add("hidden");
+    };
+
+    function triggerHaptic(pattern) {
+      if (navigator.vibrate) {
+        try {
+          navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const borderClass = type === "error" ? "border-[#F5D061] bg-[#4D0C20]" : "border-[#D4AF37] bg-[#0A0A0C]";
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border ${borderClass} text-[#F8F3E6] text-xs sm:text-sm shadow-2xl flex items-center justify-between gap-3 transition-all duration-300`;
+      toast.innerHTML = `
+        <span>${escapeHTML(message)}</span>
+        <button class="text-[#F5D061] font-bold ml-2">✕</button>
+      `;
+      toast.querySelector("button").addEventListener("click", () => toast.remove());
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 5000);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // -----------------------------------------------------------------------
+    // 14. BOOTSTRAP ON WINDOW LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener("load", async () => {
+      voterDraft.deviceFingerprint = generateDeviceFingerprint();
+      voterDraft.formOpenedAt = Date.now();
+      initGoldDustParticles();
+      initRoyalCaptcha();
+      renderBrandCards();
+      fetchClientIP();
+      await initFirebase();
+    });
+  </script>
+</body>
+</html>
